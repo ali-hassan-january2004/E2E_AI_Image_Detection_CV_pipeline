@@ -41,4 +41,13 @@ CNN-based detector for AI-generated images, with a React frontend (Vercel) and a
     uvicorn api.main:app --reload
 
 ## Data
-See data/raw/README.md. Datasets: GenImage (non-commercial license), CIFAKE (MIT).
+See `data/raw/README.md` for dataset locations and handling.
+
+The project uses CIFAKE for development, model training, validation, and its official held-out test split. Tiny-GenImage is streamed from Hugging Face as a separate external evaluation set; its generator labels support generator-level reporting. Select models and thresholds on CIFAKE validation only, then evaluate on CIFAKE test and Tiny-GenImage validation without tuning on the latter. The Hugging Face dataset has no official test split, so report its validation results as an external evaluation rather than a test-set result.
+
+## Run the Python pipeline
+From this directory, activate the virtual environment and run:
+
+    python run_pipeline.py --start audit --stop split
+
+The start/stop options use the stage names listed in `src/pipeline.py`. Later stages train models, tune settings, and stream Tiny-GenImage during external evaluation, so those steps take longer and need an internet connection.

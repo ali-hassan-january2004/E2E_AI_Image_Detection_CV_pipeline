@@ -1,13 +1,15 @@
-"""End-to-end workflow entry point (fill in as stages are implemented)."""
+"""Run the modular computer-vision workflow."""
 import argparse
 
+from src.pipeline import STAGES, run
 
-def main():
+
+def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--fast", action="store_true", help="small subset / few epochs for quick checks")
+    parser.add_argument("--start", choices=STAGES, default="audit")
+    parser.add_argument("--stop", choices=STAGES, default="package_model")
     args = parser.parse_args()
-    print(f"Pipeline stub. fast={args.fast}")
-    # TODO: audit -> split -> baseline -> cnn -> transfer -> tune -> evaluate -> select -> package
+    run(args.start, args.stop)
 
 
 if __name__ == "__main__":
