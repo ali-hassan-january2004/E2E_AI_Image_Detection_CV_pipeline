@@ -1,0 +1,4 @@
+[
+  { "name": "CNN from scratch", "accuracy": null, "precision": null, "recall": null, "f1": null, "unseen": null },
+  { "name": "ResNet18 (transfer learning)", "accuracy": null, "precision": null, "recall": null, "f1": null, "unseen": null }
+]

@@ -1,16 +1,48 @@
-# React + Vite
+# AI Image Detector Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React and Vite frontend for uploading an image and displaying the FastAPI
+prediction result.
 
-Currently, two official plugins are available:
+## Install and run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+From the project root:
 
-## React Compiler
+```powershell
+cd frontend
+npm install
+npm.cmd run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The development server normally starts at `http://localhost:5173`.
 
-## Expanding the Oxlint configuration
+To start the backend and frontend together from the project root, use:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```powershell
+.\start_all.bat
+```
+
+## API URL
+
+The frontend reads `VITE_API_URL`.
+
+- Local development: `.env.example` uses `http://localhost:8000`.
+- Production: set `VITE_API_URL` to the deployed FastAPI URL before building.
+
+Example:
+
+```env
+VITE_API_URL=https://your-api-host
+```
+
+## Commands
+
+```powershell
+npm.cmd run dev
+npm.cmd run build
+npm.cmd run lint
+npm.cmd run preview
+```
+
+The frontend accepts JPG, PNG, and WEBP files up to 5 MB. It sends the selected
+file to `POST /predict` and displays the returned `fake_probability`, model
+name, and optional Grad-CAM image.

@@ -25,20 +25,61 @@ CNN-based detector for AI-generated images, with a React frontend (Vercel) and a
 
 ## Setup
 ### Python
-    python -m venv venv
-    venv\Scripts\Activate.ps1        # Windows PowerShell
-    # source venv/bin/activate          # macOS/Linux
-    python -m pip install --upgrade pip
-    python -m pip install -r requirements-dev.txt
+```powershell
+python -m venv venv
+venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+```
 
 ### React frontend
-    npm create vite@latest frontend -- --template react
-    cd frontend
-    npm install
-    npm run dev
+```powershell
+cd frontend
+npm install
+npm.cmd run dev
+```
 
 ### API
-    uvicorn api.main:app --reload
+```powershell
+.\venv\Scripts\python.exe -m uvicorn api.main:app --reload
+```
+
+### Start backend and frontend together
+From Windows PowerShell in this project folder, run:
+
+    .\start_all.bat
+
+This opens the backend and frontend in separate terminals:
+
+- Backend: `http://localhost:8000`
+- Frontend: `http://localhost:5173`
+
+The API uses the committed runtime model at
+`data/interim/pipeline/model.onnx` with
+`data/interim/pipeline/model_config.json`.
+
+If those files are absent, the API can extract them from
+`data/interim/pipeline/model_package.zip` when `MODEL_PACKAGE` points to that
+package. To generate a package through the complete Python pipeline:
+
+    python run_pipeline.py --start audit --stop package_model
+
+For a separate frontend/API deployment, set:
+
+- `VITE_API_URL` in the frontend to the public API URL
+- `CORS_ORIGINS` in the API to the frontend origin
+- `MODEL_PACKAGE` in the API to an alternate model package path, if needed
+
+## Validation
+
+Run the project checks before committing:
+
+```powershell
+.\venv\Scripts\python.exe -m pytest -q
+cd frontend
+npm.cmd run lint
+npm.cmd run build
+```
 
 ## Data
 See `data/raw/README.md` for dataset locations and handling.

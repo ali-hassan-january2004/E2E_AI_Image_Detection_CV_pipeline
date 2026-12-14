@@ -20,6 +20,7 @@ def features(path):
     magnitude = np.hypot(gradient_x, gradient_y)
     orientation = np.mod(np.arctan2(gradient_y, gradient_x), np.pi)
     bin_index = np.floor(orientation * (9 / np.pi)).astype(np.int32)
+    bin_index = np.clip(bin_index, 0, 8)
     shape = []
     for top in range(0, 128, 8):
         for left in range(0, 128, 8):

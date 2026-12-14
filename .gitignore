@@ -7,6 +7,7 @@ __pycache__/
 .coverage.*
 htmlcov/
 .ipynb_checkpoints/
+notebook_outputs/
 .env
 .env.*
 !.env.example
@@ -20,6 +21,10 @@ frontend/node_modules/
 data/raw/*
 !data/raw/README.md
 data/interim/*
+!data/interim/pipeline/
+data/interim/pipeline/*
+!data/interim/pipeline/model.onnx
+!data/interim/pipeline/model_config.json
 data/processed/*
 data/external/wild_test/*
 !data/external/wild_test/README.md
@@ -27,6 +32,7 @@ models/checkpoints/
 *.pt
 *.pth
 *.onnx
+!data/interim/pipeline/model.onnx
 *.log
 .cache/
 *.egg-info/
