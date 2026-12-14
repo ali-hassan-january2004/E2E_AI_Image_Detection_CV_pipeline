@@ -1,7 +1,7 @@
 # AI Image Detector Frontend
 
-React and Vite frontend for uploading an image and displaying the FastAPI
-prediction result.
+React and Vite frontend for uploading an image and running the ResNet18 ONNX
+model directly in the browser.
 
 ## Install and run
 
@@ -21,18 +21,16 @@ To start the backend and frontend together from the project root, use:
 .\start_all.bat
 ```
 
-## API URL
+## Browser model
 
-The frontend reads `VITE_API_URL`.
+The static build reads:
 
-- Local development: `.env.example` uses `http://localhost:8000`.
-- Production: set `VITE_API_URL` to the deployed FastAPI URL before building.
+- `public/models/model.onnx`
+- `public/models/model_config.json`
+- ONNX Runtime WASM and MJS files in `public/models`
 
-Example:
-
-```env
-VITE_API_URL=https://your-api-host
-```
+The browser performs preprocessing and ONNX inference without a backend server.
+The FastAPI API remains available for local/backend deployment.
 
 ## Commands
 
@@ -43,6 +41,5 @@ npm.cmd run lint
 npm.cmd run preview
 ```
 
-The frontend accepts JPG, PNG, and WEBP files up to 5 MB. It sends the selected
-file to `POST /predict` and displays the returned `fake_probability`, model
-name, and optional Grad-CAM image.
+The frontend accepts JPG, PNG, and WEBP files up to 5 MB. It displays the
+browser-generated `fake_probability` and model name.

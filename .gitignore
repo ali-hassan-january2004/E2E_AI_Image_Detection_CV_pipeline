@@ -33,6 +33,7 @@ models/checkpoints/
 *.pth
 *.onnx
 !data/interim/pipeline/model.onnx
+!frontend/public/models/model.onnx
 *.log
 .cache/
 *.egg-info/
